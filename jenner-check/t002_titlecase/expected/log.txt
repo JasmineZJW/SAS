@@ -1,0 +1,77 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data labels;
+5              length lbl $40;
+6              input;
+7              lbl = _infile_;
+8              datalines;
+12         ;
+13         run;
+
+NOTE: The data set WORK.LABELS has 3 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+14
+15         /************************************************************************************************
+16          *  A macro to check title case when adding variables/values into SDTM/ADaM datasets            *
+17          *  Parameters:                                                                                 *
+18          *              indt_  : specify the input dataset which includes labels to be checked.         *
+19          *              invar_ : specify the variable name that store the label.                        *
+20          *              outdt_ : specify the name of output dataset.                                    *
+21          *              excl   : specify the articles, prepositions,
+22                                  and conjunctions that need to exclude from title case.                 *
+23          ************************************************************************************************/
+24
+25
+26         %macro titlecase(indt_=
+27                        , invar_=
+28                        , outdt_=
+29                        , excl=);
+30           data &outdt_.;
+31               set &indt_.;
+32               length LABEL $40.;
+33               LABEL = &invar_.;
+34               /* Upcase the first character of each word */
+35               START = 1;
+36               STOP  =length(LABEL);
+37               REUC  = prxparse("/\b\w/");
+38               call prxnext (REUC, START, STOP, LABEL, POS, LENGTH);
+39               do while (POS > 0);
+40                   call prxnext (REUC, START, STOP, LABEL, POS, LENGTH);
+41                   LABEL = substr(LABEL, 1, START-2)||upcase(substr(LABEL, START-1, 1))||substr(LABEL, START);
+42               end;
+43               /* exclude the pre-defined values (prepositions, etc.) */
+44               %let i=1;
+45               %let val=%scan(&excl.,&i.,"|");
+46               %do %while(%str(&val.) ne );
+47                   LABEL=cat(substr(LABEL,1,1),prxchange("s/\b&val.\b/&val./i", -1, substr(LABEL,2)));
+48                   %let i=%eval(&i+1);
+49                   %let val=%scan(&excl.,&i.,"|");
+50               %end;
+51               if &invar_. ne LABEL then output;
+52           run;
+53         %mend;
+54
+55         %titlecase(indt_=labels, invar_=lbl, outdt_=tc, excl=in|of|the|to|from)
+
+NOTE: There were 3 observations read from the data set WORK.LABELS.
+NOTE: The data set WORK.TC has 3 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+56
+57         proc print data=tc; run;
+
+NOTE: There were 3 observations read from the data set WORK.TC.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

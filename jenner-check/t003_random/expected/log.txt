@@ -1,0 +1,55 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Different ways to generate the integer random numbers */
+5
+6          /* Define user-specific function to obtain the random numbers */
+7          proc fcmp outlib=work.myfunc.sample;
+8              function RandBetween(min, max);
+9              return (min + floor((1 + max - min) * rand("uniform")));
+10             endsub;
+11         run;
+NOTE: Function RandBetween saved to work.myfunc.sample.
+NOTE: PROCEDURE FCMP used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+12
+13         options cmplib=work.myfunc;
+NOTE: Option CMPLIB changed to WORK.MYFUNC.
+14
+15         data RandInt;
+16            do i = 1 to 100;
+17               x2 = RandBetween(1, 100);
+18               output;
+19            end;
+20         run;
+
+NOTE: The data set WORK.RANDINT has 100 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21
+22         /* Define a SAS macro */
+23         %macro RandBetween(min, max);
+24            (&min + floor((1+&max-&min)*rand("uniform")))
+25         %mend;
+26
+27         data RandInt;
+28            do i = 1 to 100;
+29                x = %RandBetween(1, 10);
+30                output;
+31            end;
+32         run;
+
+NOTE: The data set WORK.RANDINT has 100 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33

@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_random",
+  "source_file": "random.sas",
+  "source_blob_sha": "f2455ae36d81ed1b353bd570943062b709dd1587",
+  "source_commit": "06791a6c94da7e7d073d401b81a72075b1bcd3a7",
+  "notes": "random.sas up to the macro version (FCMP RandBetween and %RandBetween); IML block not included; values are random so only log/status are pinned"
+}

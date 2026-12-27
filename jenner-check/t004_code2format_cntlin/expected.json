@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-27T08:40:17.877365Z",
+  "_captured_run_id": "r_a45b3e0c3bd8435a96a3b8682536ea2a",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.DEMO has 4 observations and 2 variables.",
+    "NOTE: Format VISIT has been output.",
+    "NOTE: The data set WORK.CHK has 4 observations and 2 variables.",
+    "NOTE: There were 4 observations read from the data set WORK.CHK."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

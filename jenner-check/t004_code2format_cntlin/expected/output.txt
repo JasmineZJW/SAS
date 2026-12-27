@@ -1,0 +1,9 @@
+                                                   The Jenner System               08:40 Sunday, December 27, 2026     1
+
+                                                 Obs    v    l
+
+                                                  1     1    Screening
+                                                  2     2    Baseline
+                                                  3     3    Week 4
+                                                  4     4    Week 8
+

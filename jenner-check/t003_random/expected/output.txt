@@ -1,0 +1,6 @@
+
+                                                   The FCMP Procedure
+
+  Output Library: work.myfunc.sample
+  User-defined Function: RandBetween
+
