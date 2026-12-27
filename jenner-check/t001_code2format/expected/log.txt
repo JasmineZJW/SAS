@@ -1,0 +1,119 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample input for the demo dataset the script reads */
+5          data demo;
+6              input AVISITN AVISIT $20.;
+7              datalines;
+12         ;
+13         run;
+
+NOTE: The data set WORK.DEMO has 4 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+14
+15         /* 1. Call execute */
+16         data _null_;
+17             set demo end=eof;
+18             if _n_=1 then call execute('proc format; value visit');
+19             call execute(cats(AVISITN)||' = '||quote(cats(AVISIT)));
+20             if eof then call execute('; run;');
+21         run;
+1         +proc format; value visit
+2         +1 = "Screening"
+3         +2 = "Baseline"
+4         +3 = "Week 4"
+5         +4 = "Week 8"
+6         +; run;
+
+NOTE: There were 4 observations read from the data set WORK.DEMO.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Format VISIT has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+22
+23         /* 4. Filename, just one of the option, not suggested to use. */
+24         proc sql;
+25             create table fmt as
+26                 select distinct AVISITN
+27                      , quote(cats(AVISIT)) as AVISIT
+28                 from demo
+29                 order by AVISITN
+30                 ;
+NOTE: Table WORK.FMT created, with 4 rows and 2 columns.
+31         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+32
+33         filename code temp;
+34         data _null_;
+35             file code;
+36             set fmt;
+37             if _n_=1 then put +4 'value visit';
+38             put +14 AVISITN ' = ' AVISIT;
+39         run;
+NOTE: Writing to fileref code (/tmp/work/r_358f1ab736a846fb9586a850bcb0a814/work/b3ae63b6-d7d1-4506-9aff-92a76f4f917f/jenner_temp_CODE_df116d39424a4d7ab76ccbe90b4551e5.tmp)
+
+NOTE: There were 4 observations read from the data set WORK.FMT.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+40
+41         proc format;
+42             %inc code / source2;
+NOTE: %INCLUDE (level 1) file code is file /tmp/work/r_358f1ab736a846fb9586a850bcb0a814/work/b3ae63b6-d7d1-4506-9aff-92a76f4f917f/jenner_temp_CODE_df116d39424a4d7ab76ccbe90b4551e5.tmp.
+43        +    value visit
+44        +              1  = "Screening"
+45        +              2  = "Baseline"
+46        +              3  = "Week 4"
+47        +              4  = "Week 8"
+NOTE: %INCLUDE (level 1) ending.
+48             ;
+49         run;
+NOTE: Format VISIT has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+50
+51         proc print data=fmt; run;
+
+NOTE: There were 4 observations read from the data set WORK.FMT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+52         data chk; do v=1 to 4; l=put(v, visit.); output; end; run;
+
+NOTE: The data set WORK.CHK has 4 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+53         proc print data=chk; run;
+
+NOTE: There were 4 observations read from the data set WORK.CHK.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

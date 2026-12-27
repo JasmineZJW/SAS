@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_code2format",
+  "source_file": "code2format.sas",
+  "source_blob_sha": "ffdf3e406c81ec6c6e7d5f67301f306f31b3f385",
+  "source_commit": "06791a6c94da7e7d073d401b81a72075b1bcd3a7",
+  "notes": "code2format.sas sections 1 and 4 (CALL EXECUTE and %INCLUDE of a temp file); mock demo dataset of 4 visits added"
+}

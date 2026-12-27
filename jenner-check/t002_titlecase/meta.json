@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_titlecase",
+  "source_file": "titlecase.sas",
+  "source_blob_sha": "af399dd8be64c5231195635b2c78cff265d7dfde",
+  "source_commit": "06791a6c94da7e7d073d401b81a72075b1bcd3a7",
+  "notes": "titlecase.sas macro called on 3 inline labels; unmodified macro"
+}

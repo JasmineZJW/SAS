@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-27T08:40:16.752168Z",
+  "_captured_run_id": "r_c01b60a311f94367a65c384a44f27583",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.RANDINT has 100 observations and 2 variables.",
+    "NOTE: The data set WORK.RANDINT has 100 observations and 2 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
